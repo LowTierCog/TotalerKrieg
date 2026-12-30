@@ -7,12 +7,14 @@ max-cards: 3
 
 @home_front
 title: Home Front
+card-image: img\HomeFront_CitiesPleaForFood.jpg
 is-deck: true
 
 - #home_front
 
 @general_staff
 title: General Staff
+card-image: img\GeneralStaff_ArmyPleasForDonations.jpg
 is-deck: true
 
 - #general_staff
