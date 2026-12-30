@@ -1,0 +1,14 @@
+title: Placeholder (Home Front)
+new-page: true
+is-card: true
+tags: home_front
+on-arrival: month_actions += 1
+
+# Temporary: keeps the Home Front deck playable until the real cards replace it in phase 4.
+
+*Simulates:* nothing yet.
+
+*Effect:* a month passes.
+
+- @set_aside
+- @return_to_hand

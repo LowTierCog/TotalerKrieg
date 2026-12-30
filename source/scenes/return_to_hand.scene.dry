@@ -1,0 +1,14 @@
+title: Return card to hand
+subtitle: No time passes.
+go-to: root
+on-arrival: {!
+var card = this.state.lastPlayedCard;
+Q.month_actions -= 1;
+if (Q[card.id + '_timer']) {
+    Q[card.id + '_timer'] = 0;
+}
+if (this.state.visits[card.id]) {
+    this.state.visits[card.id] -= 1;
+}
+this.state.currentHands['main'].push({id: card.id, title: card.title, subtitle: card.subtitle, image: card.cardImage});
+!}

@@ -1,0 +1,14 @@
+title: Placeholder (General Staff)
+new-page: true
+is-card: true
+tags: general_staff
+on-arrival: month_actions += 1
+
+# Temporary: keeps the General Staff deck playable until the real cards replace it in phase 4.
+
+*Simulates:* nothing yet.
+
+*Effect:* a month passes.
+
+- @set_aside
+- @return_to_hand

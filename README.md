@@ -1,4 +1,6 @@
-# Social Democracy: An Alternate History
+# Totaler Krieg
+
+A WW1 mod by LowTierCog for [Social Democracy: An Alternate History](https://github.com/aucchen/social_democracy_alternate_history) by Autumn Chen.
 
 ## Included Libraries
 

@@ -1,0 +1,2 @@
+# Dendry scene files are not Markdown; Prettier breaks their syntax.
+*.dry

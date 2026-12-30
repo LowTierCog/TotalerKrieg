@@ -1,0 +1,11 @@
+title: Placeholder event
+new-page: true
+tags: event
+view-if: year = 1915 and month = 1
+max-visits: 1
+
+# Temporary: the build needs at least one event. Replaced by the real events in phase 5.
+
+*Simulates:* nothing yet.
+
+*Effect:* none.

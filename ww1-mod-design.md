@@ -25,53 +25,134 @@ The sidebar has three tabs: **Agriculture, Armaments and War**.
 ### Agriculture
 
 - Output depends on manpower and investment.
-- If output falls below what the country needs, home dissent grows rapidly.
+- If output falls below what the country consumes, home dissent rises. The bigger the gap, the faster it rises.
+- Germany could not fully feed itself, so output can never quite meet demand. Dissent always rises at least a little. Good management keeps the gap small, and taking too many men off the farms widens it.
+- The **Entente blockade** reduces output throughout the war.
 
 ### Armaments
 
 - Output depends on manpower and investment.
-- If output falls below what the army needs, fighting ability falls rapidly.
+- If output falls below what the army consumes, Germany loses fighting force. The bigger the gap, the bigger the loss.
 
 ### War
 
-- Shows German and enemy fighting ability on each front, and German home dissent.
-- Manpower and investment here sustain Germany's fighting ability.
+- Shows German and enemy fighting force on each front, Germany's reserve, and German home dissent.
+- Manpower and investment here, together with armaments, create new fighting force. It goes into the reserve first.
 
-**Fighting ability** is a single abstract value. It stands in for army size, morale and troop quality, which the MVP does not track separately.
+**Fighting force** is shown as a number for each side on each front. It is a single value that stands in for army size, morale and troop quality, which the MVP does not track separately.
 
 ## The fronts
 
-There are two fronts, **West** (France and Britain) and **East** (Russia). Germany's fighting ability is split between them, and each enemy has its own.
+There are two fronts, **West** (France and Britain) and **East** (Russia). Each enemy has its own fighting force. Germany's is split into three pools: **West, East and Reserve**.
 
-Every month, both sides on each front wear each other down automatically. The player shapes this only through cards:
+Both sides defend by default. Every month they slowly wear each other down without player input. The player shapes the war through two cards:
 
-- **Order a stance:** tell the generals on one front how to fight, such as defensively or aggressively.
-- **Major offensive:** commit to a big push on one front. It hurts the enemy more, but costs more men and armaments.
-- **Prioritize a front:** shift strength between East and West.
+- **Launch an offensive:** attack on one front. It can be played once every six months, and that limit is shared between fronts. Attacking in the East means not attacking in the West.
+- **Prioritize a front:** move Germany's priority one step between West first, balanced and East first.
 
-An offensive without enough armaments behind it should go badly.
+### The reserve
+
+The reserve holds fighting force that isn't on a front yet. It doesn't fight or take losses.
+
+- **What goes in:** new fighting force from conscription and armaments, and the troops freed when an enemy front collapses.
+- **What comes out:** each month, part of the reserve moves to the fronts according to the current priority.
+- **Changing priority:** troops already on a front move gradually too, passing through the reserve on the way.
+
+Because moving takes time, the player has to set the priority and build up a front before launching an offensive there. Building up one front leaves the other thinner when the enemy attacks.
+
+### How an offensive resolves
+
+Every offensive, German or enemy, triggers the same combat calculation. It starts from the fighting force on each side, applies the modifiers in play, and inflicts losses on both the attacker and the defender.
+
+| Modifier | Effect |
+|---|---|
+| Trenches | Attacker loses more |
+| Tanks | Attacker loses less |
+| Gas | Defender loses more |
+| Gas masks | Cancel the effect of gas |
+| Armaments shortage | Attacker loses more |
+
+Guidelines:
+
+- Modifiers should be easy to add, remove and adjust. This table is a starting set.
+- Trenches are much stronger in the West than in the East. Western offensives should cost both sides roughly equally, while a well-prepared Eastern offensive can cost the enemy clearly more.
+- The player should see which modifiers apply before committing, and a breakdown of the losses afterwards.
+- Preparing first, by drawing and playing the right cards, is what turns a bad offensive into a good one.
+
+### New weapons
+
+Weapons become available on roughly their historical dates. The dates are the same every game, so a player can save resources for a weapon they know is coming.
+
+| Weapon | Available from |
+|---|---|
+| Trenches | Start of the game |
+| Gas | Spring 1915 |
+| Gas masks | Later in 1915 |
+| Tanks | Autumn 1916 |
+
+Once a weapon is available, Germany gets it by playing a card and spending resources. The enemy gets it automatically.
+
+Gas is strongest in the short window before masks arrive.
+
+### Enemy offensives
+
+The enemy attacks on set dates that mirror historical battles:
+
+| Date | Front | Offensive |
+|---|---|---|
+| Autumn 1915 | West | Champagne and Artois |
+| Summer 1916 | East | Brusilov |
+| Summer 1916 | West | Somme |
+| Spring 1917 | West | Arras and Nivelle |
+| Summer 1917 | East | Kerensky |
+| Summer 1917 | West | Passchendaele |
+| Summer 1918 | West | Hundred Days |
+
+- If Russia has left the war, its remaining offensives don't happen.
+- The war doesn't stop in November 1918. If it runs past the historical battles, the enemy launches an offensive every six months until one side breaks.
 
 ## Raising more resources
 
-- **Conscription** adds manpower.
+- **Conscription** adds manpower. Men assigned to War become new fighting force in the reserve once armaments can equip them.
 - **Taxes** add investment.
 
 Both make home dissent grow faster from then on. They solve today's shortage by making the long war harder to survive.
 
-## Special cards
+## Special card
 
-- **Unrestricted submarine warfare:** weakens France and Britain, but brings America into the war sooner.
-- **Send Lenin to Russia:** available once revolution begins in Russia. It pushes Russia out of the war, but raises German dissent and lowers German fighting ability as the Bolsheviks inspire soldiers and workers.
+- **Send Lenin to Russia:** available once revolution begins in Russia. It pushes Russia out of the war, but raises German dissent and lowers German fighting force as the Bolsheviks inspire soldiers and workers.
 
 ## Key events
 
-- **Revolution in Russia**, which opens the way to closing the Eastern front.
-- **America joins the war**, which strengthens the enemy in the West.
+### Submarine warfare and America
+
+Submarine warfare is decided through events, not cards. While it is active, it slowly chips away at the enemy's fighting force in the West every month. It begins in early 1915, as it did historically.
+
+**September 1915: Wilson demands an end to submarine warfare.**
+
+- **Refuse:** submarine warfare continues, and America joins in spring 1916, a year earlier than in our timeline.
+- **Accept:** submarine warfare stops, and its benefit ends.
+
+**February 1917: the generals ask to resume submarine warfare.** This only happens if the player accepted Wilson's demand.
+
+- **Resume:** the benefit returns, and America joins in April 1917, the historical date.
+- **Refuse:** America stays out for another year and joins in spring 1918.
+
+When America joins, the enemy's fighting force in the West increases greatly.
+
+### Revolution in Russia
+
+Revolution can happen only when both of these are true:
+
+- It is early 1917 or later.
+- Germany is winning in the East by a wide margin.
+
+If Germany isn't far enough ahead by then, the revolution is delayed until it is. Revolution makes the Lenin card available.
 
 ## Winning and losing
 
-- **Win:** the enemy's fighting ability is destroyed.
-- **Lose:** Germany's fighting ability reaches zero.
+- **Win:** the enemy is defeated on both fronts.
+- **Lose:** Germany's fighting force reaches zero on either front while that front is still open.
 - **Lose:** German home dissent reaches 100 and revolution breaks out.
 
 ## Not in the MVP
@@ -86,17 +167,9 @@ Both make home dissent grow faster from then on. They solve today's shortage by 
 - The player always has several things they want to do, and has to hope the right cards come up. A full hand without the card they need can set a plan back a month or two while they play cards to make room.
 - Order matters. A player planning an offensive wants to draw and play the cards that prepare equipment and soldiers first, then the offensive itself.
 - When the cards don't cooperate, the player faces a real choice: wait and prepare, or act now and accept the risk.
-- The player can see why dissent or fighting ability changed.
+- The player can see why dissent or fighting force changed.
 - Neglecting food, armaments or the front each leads to a recognizable kind of defeat.
 - East first and West first both feel like real strategies.
-
-## Still undecided
-
-Ask before settling these:
-
-1. Does America join eventually no matter what, or only because of submarine warfare?
-2. What happens if neither side has broken by late 1918?
-3. When one front closes, does all of Germany's strength there move to the other?
 
 ## Where to start
 
