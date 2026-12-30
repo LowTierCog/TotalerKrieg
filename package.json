@@ -4,7 +4,10 @@
   "description": "Building the game:",
   "main": "out/html/index.html",
   "scripts": {
-    "dendrynexus": "dendrynexus"
+    "postinstall": "node scripts/patch-dendrynexus.js",
+    "dendrynexus": "dendrynexus",
+    "build": "dendrynexus make-html --pretty --force",
+    "serve": "python -m http.server 8000 --bind 127.0.0.1 -d out/html"
   },
   "repository": {
     "type": "git",
