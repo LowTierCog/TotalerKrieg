@@ -4,13 +4,13 @@ go-to: post_event if started = 1; start_menu if started = 0
 
 @start_menu
 new-page: true
-set-bg: img\background_GermanWarMap.jpg
+set-bg: img/background_GermanWarMap.jpg
 
 = Totaler Krieg
 
 > *"We chop a hole. The rest follows."*
 
- - Erich Ludendorff to Prince Rupprecht of Bavaria on what the operational goals of operation Michael in March 1918 were. All gains would be lost to the allies by September.
+ - Erich Ludendorff, March 1918. 
 
 - @start: Start game
 - @credits: Credits
@@ -41,7 +41,22 @@ for (var name in Q.start) {
 
 = September 1914
 
-# TODO(text): opening
-Placeholder: the Battle of the Marne is over. The war of movement has failed. A war of attrition begins.
+The Battle of the Marne is over. The war of movement has failed. A war of attrition begins.
+
+- @main: Begin
+- @schlieffen: I thought the Schlieffen plan was supposed to win this war by Christmas?
+
+@schlieffen
+face-image: img/MarneBattle.png
+
+The original plan outlined by Chief of the General Staff Alfred von Schlieffen expected Russia to take much longer to mobilize, and took advantage of this by having German forces barrel through Belgium and the Netherlands. Simultaneously retreating in the south would result in French forces suddenly finding the bulk of the Germans in their rear.
+
+Schlieffen's successor, Helmuth von Moltke, modified this somewhat. The Netherlands would not be invaded, reducing enemy combatants but narrowing our supply routes. He also reinforced the French border, which avoided the humiliation of German land being occupied but limited how much the French could really be surprised.
+
+After the outbreak of war in August 1914, the plan fell apart. Before Paris could be encircled, communication between German armies broke down. A motion to retreat is now ossifying into 450 miles of impenetrable trenchworks across France and Belgium. Moltke is having a mental breakdown and will be replaced before the end of the month.
+
+Actual Russian mobilization was also far swifter than anticipated, and stopping their advance required calling Hindenburg out of retirement and sending additional reinforcements from Belgium to the East.
+
+The important thing is that we did not plan or secure stockpiles for more than a few months of fighting. Movement of foot soldiers, as we relied on in the Franco-Prussian War, has been overpowered by artillery and machine guns. We are in a new form of warfare now, where tactics are secondary to mobilization of human and material resources. The unfortunate task of feeding and arming Germany now falls on you. Good luck.
 
 - @main: Begin
