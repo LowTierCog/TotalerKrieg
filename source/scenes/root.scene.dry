@@ -43,7 +43,7 @@ for (var name in Q.start) {
 
 The Battle of the Marne is over. The war of movement has failed. A war of attrition begins.
 
-- @main: Begin
+- @root: Begin
 - @schlieffen: I thought the Schlieffen plan was supposed to win this war by Christmas?
 
 @schlieffen
@@ -59,4 +59,4 @@ Actual Russian mobilization was also far swifter than anticipated, and stopping 
 
 The important thing is that we did not plan or secure stockpiles for more than a few months of fighting. Movement of foot soldiers, as we relied on in the Franco-Prussian War, has been overpowered by artillery and machine guns. We are in a new form of warfare now, where tactics are secondary to mobilization of human and material resources. The unfortunate task of feeding and arming Germany now falls on you. Good luck.
 
-- @main: Begin
+- @root: Begin

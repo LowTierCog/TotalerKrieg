@@ -284,7 +284,7 @@
   }
 
   window.onload = function() {
-    window.dendryUI.loadSettings({show_portraits: false});
+    window.dendryUI.loadSettings({show_portraits: true});
     // the installed dendrynexus doesn't set a default font size
     if (window.dendryUI.font_size === undefined) {
         window.dendryUI.font_size = 1.1;

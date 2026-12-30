@@ -77,6 +77,12 @@ header {
 #header-links a {
   padding-right: 1em;
 }
+/* solid backing so the title stays readable over background images */
+#title-line {
+  display: inline-block;
+  padding: 0 0.5em;
+  background-color: var(--bg-color);
+}
 header h1, header h2 {
   display: inline-block;
   font-weight: normal;
