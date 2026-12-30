@@ -234,6 +234,8 @@ blockquote + blockquote.attribution {
 
 /* tabs */
 .tab_container {
+    display: flex;
+    flex-wrap: wrap;
     background-color: var(--tab-bg-color);
     margin-top: -0.6em;
     margin-left: -0.6em;
@@ -246,7 +248,8 @@ blockquote + blockquote.attribution {
     /*float: left;*/
     border: none;
     outline: none;
-    padding: 10px;
+    flex: auto;
+    padding: 10px 4px;
 }
 .tab_button.active {
     background-color: var(--content-bg-color);

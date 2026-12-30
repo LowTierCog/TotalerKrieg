@@ -1,0 +1,47 @@
+title: Economy
+on-arrival: {!
+// Works out this month's economy from the current allocation, without changing it.
+// The tabs, the Training card and the monthly turn all use these results, so they always agree.
+if (!Q.started) { return; }
+this._runActions(this.game.scenes['tuning'].onArrival);
+var R = Q.rules;
+
+Q.food_production = Math.min(R.food_max,
+    R.food_rate * Math.sqrt(Q.farm_manpower * Q.farm_investment) * (1 - R.blockade));
+// percent of consumption not covered
+Q.food_gap = Math.max(0, 100 * (1 - Q.food_production / Q.food_consumption));
+Q.dissent_from_food = Q.food_gap * R.dissent_per_gap;
+
+Q.arms_output = R.arms_rate * Math.sqrt(Q.arms_manpower * Q.arms_investment);
+Q.arms_need = R.arms_per_force * (Q.force_west + Q.force_east + Q.force_reserve);
+Q.arms_balance = Q.arms_output - Q.arms_need;
+// the stockpile covers a shortfall first. Only what is still missing hurts the army.
+Q.arms_shortage = Math.max(0, -(Q.stockpile + Q.arms_balance));
+
+// what one Training card would do now
+var men = Math.floor(Q.war_manpower);
+var weapons = Math.floor(Q.stockpile / R.weapons_per_man);
+Q.trainable = Math.min(men, weapons);
+Q.training_limit = men <= weapons ? 'men' : 'weapons';
+
+// when home dissent reaches 100 if nothing changes
+var rise = Q.dissent_from_food + Q.dissent_extra;
+Q.months_to_revolution = rise > 0 ? Math.ceil((100 - Q.dissent) / rise) : 0;
+var months = Q.month - 1 + Q.months_to_revolution;
+Q.revolution_month = months % 12 + 1;
+Q.revolution_year = Q.year + Math.floor(months / 12);
+
+Q.total_manpower = Q.farm_manpower + Q.arms_manpower + Q.war_manpower;
+Q.total_investment = Q.farm_investment + Q.arms_investment + Q.war_investment;
+
+// rounded text for display: show_x is x with one decimal, change_x also has a sign
+for (var x of ['food_production', 'food_consumption', 'arms_output', 'arms_need', 'arms_shortage', 'stockpile',
+               'dissent', 'force_west', 'force_east', 'force_reserve']) {
+    Q['show_' + x] = Q[x].toFixed(1);
+}
+for (var y of ['arms_balance', 'dissent_from_food', 'dissent_extra']) {
+    Q['change_' + y] = (Q[y] < 0 ? '' : '+') + Q[y].toFixed(1);
+}
+Q.change_dissent = '+' + rise.toFixed(1);
+Q.show_blockade = Math.round(R.blockade * 100);
+!}

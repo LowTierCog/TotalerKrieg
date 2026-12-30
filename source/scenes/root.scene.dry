@@ -26,7 +26,16 @@ Q.month = 9;
 // actions taken this month. Playing a card adds 1; post_event then advances the month.
 Q.month_actions = 0;
 // every name here has a matching Q.<name>_timer that counts down by 1 each month.
-Q.timers = [];
+Q.timers = ['training'];
+Q.training_timer = 0;
+Q.trained_this_month = 0;
+// no monthly report until a month has passed
+Q.report = 0;
+// starting numbers are in tuning.scene.dry
+this._runActions(this.game.scenes['tuning'].onArrival);
+for (var name in Q.start) {
+    Q[name] = Q.start[name];
+}
 !}
 
 = September 1914

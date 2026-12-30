@@ -1,0 +1,40 @@
+title: Tuning
+on-arrival: {!
+// Every number that controls balance lives here. All are placeholders until phase 6.
+
+// Situation in September 1914. Only read when a new game starts.
+Q.start = {
+    // manpower and investment in each sector
+    farm_manpower: 45,
+    farm_investment: 30,
+    food_consumption: 100,  // food the country eats each month
+    arms_manpower: 30,
+    arms_investment: 45,
+    war_manpower: 25,       // men waiting to be trained
+    war_investment: 25,     // military funding. Will affect combat from phase 3.
+    stockpile: 10,          // spare weapons
+    // German fighting force
+    force_west: 100,
+    force_east: 60,
+    force_reserve: 10,
+    dissent: 5,
+    dissent_extra: 0        // added every month. Conscription and taxes raise it.
+};
+
+// Rules. Re-read every month, so changes here also apply to saved games.
+Q.rules = {
+    // output = rate * square root of (manpower * investment)
+    food_rate: 2.9,
+    food_max: 98,           // Germany can never produce more than this, so it can't quite feed itself
+    blockade: 0.2,          // share of food production lost to the blockade
+    dissent_per_gap: 0.1,   // monthly dissent for each 1% of consumption not covered
+
+    arms_rate: 1,
+    arms_per_force: 0.15,   // weapons used each month per point of German fighting force
+    loss_per_shortage: 0.5, // fighting force lost per weapon the army is short
+
+    weapons_per_man: 1,     // stockpile spent to train one man
+    force_per_man: 1,
+    training_cooldown: 1    // full months before the card can be drawn again
+};
+!}

@@ -1,0 +1,12 @@
+title: Game Over
+
+@revolution
+new-page: true
+game-over: true
+
+= Revolution
+
+# TODO(text): defeat by revolution
+*Simulates:* the home front breaking.
+
+*Effect:* you lose, because home dissent reached 100. Refresh the page to play again.

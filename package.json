@@ -7,7 +7,7 @@
     "postinstall": "node scripts/patch-dendrynexus.js",
     "dendrynexus": "dendrynexus",
     "build": "dendrynexus make-html --pretty --force",
-    "serve": "python -m http.server 8000 --bind 127.0.0.1 -d out/html"
+    "serve": "python scripts/serve.py"
   },
   "repository": {
     "type": "git",

@@ -1,0 +1,34 @@
+title: Month
+on-arrival: {!
+// Plays out one month: food, dissent, armaments. Runs once per month from post_event.
+this._runActions(this.game.scenes['economy'].onArrival);
+var R = Q.rules;
+
+Q.dissent = Math.min(100, Q.dissent + Q.dissent_from_food + Q.dissent_extra);
+
+Q.stockpile = Math.max(0, Q.stockpile + Q.arms_balance);
+var loss = Q.arms_shortage * R.loss_per_shortage;
+var fronts = Q.force_west + Q.force_east;
+var loss_west = fronts > 0 ? Math.min(Q.force_west, loss * Q.force_west / fronts) : 0;
+var loss_east = fronts > 0 ? Math.min(Q.force_east, loss * Q.force_east / fronts) : 0;
+Q.force_west -= loss_west;
+Q.force_east -= loss_east;
+
+// the report shown at the start of the next month
+Q.report = 1;
+Q.report_food_production = Q.show_food_production;
+Q.report_food_consumption = Q.show_food_consumption;
+Q.report_dissent_food = Q.change_dissent_from_food;
+Q.report_dissent_extra = Q.change_dissent_extra;
+Q.report_dissent_change = Q.change_dissent;
+Q.report_dissent = Q.dissent.toFixed(1);
+Q.report_arms = Q.show_arms_output;
+Q.report_arms_used = Q.show_arms_need;
+Q.report_stockpile = Q.stockpile.toFixed(1);
+Q.report_shortage = Q.arms_shortage;
+Q.report_shortage_shown = Q.show_arms_shortage;
+Q.report_loss_west = loss_west.toFixed(1);
+Q.report_loss_east = loss_east.toFixed(1);
+Q.report_trained = Q.trained_this_month;
+Q.trained_this_month = 0;
+!}

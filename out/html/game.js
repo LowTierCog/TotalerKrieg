@@ -259,7 +259,7 @@
 
 
   window.justLoaded = true;
-  window.statusTab = "status.agriculture";
+  window.statusTab = "status.home";
   window.dendryModifyUI = main;
   console.log("Modifying stats: see dendryUI.dendryEngine.state.qualities");
 

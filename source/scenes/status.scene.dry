@@ -3,20 +3,88 @@ is-special: true
 
 # The sidebar shows one of the sections below. See the tab buttons in out/html/index.html.
 
+@home
+on-arrival: {! this._runActions(this.game.scenes['economy'].onArrival); !}
+
+= Home
+
+[? if started : [+ month : month +] [+ year +] ?]
+
+[? if started : Home dissent: [+ show_dissent +] of 100 ([+ change_dissent +] a month) ?]
+
+[? if started and months_to_revolution > 0 : At this rate, revolution in [+ revolution_month : month +] [+ revolution_year +] ([+ months_to_revolution +] months) ?]
+
+[? if started and arms_shortage > 0 : **Armaments shortage: the army will lose fighting force this month.** ?]
+
+[? if started : **Manpower ([+ total_manpower +])** ?]
+
+[? if started : Agriculture [+ farm_manpower +], Armaments [+ arms_manpower +], War [+ war_manpower +] ?]
+
+[? if started : **Investment ([+ total_investment +])** ?]
+
+[? if started : Agriculture [+ farm_investment +], Armaments [+ arms_investment +], War [+ war_investment +] ?]
+
 @agriculture
+on-arrival: {! this._runActions(this.game.scenes['economy'].onArrival); !}
 
 = Agriculture
 
 [? if started : [+ month : month +] [+ year +] ?]
 
+[? if started : Manpower: [+ farm_manpower +] of [+ total_manpower +] ?]
+
+[? if started : Investment: [+ farm_investment +] of [+ total_investment +] ?]
+
+[? if started : Entente blockade: -[+ show_blockade +]% production ?]
+
+[? if started : Production: [+ show_food_production +] a month ?]
+
+[? if started : Consumption: [+ show_food_consumption +] a month ?]
+
+[? if started : Dissent from hunger: [+ change_dissent_from_food +] a month ?]
+
 @armaments
+on-arrival: {! this._runActions(this.game.scenes['economy'].onArrival); !}
 
 = Armaments
 
 [? if started : [+ month : month +] [+ year +] ?]
 
+[? if started : Manpower: [+ arms_manpower +] of [+ total_manpower +] ?]
+
+[? if started : Investment: [+ arms_investment +] of [+ total_investment +] ?]
+
+[? if started : Production: [+ show_arms_output +] a month ?]
+
+[? if started : Consumption: [+ show_arms_need +] a month ?]
+
+[? if started : Stockpile: [+ show_stockpile +] ([+ change_arms_balance +] a month) ?]
+
+[? if started and arms_shortage > 0 : **Shortage this month: [+ show_arms_shortage +]. The army will lose fighting force.** ?]
+
+[? if started : Spare weapons stay in the stockpile until Training uses them. ?]
+
 @war
+on-arrival: {! this._runActions(this.game.scenes['economy'].onArrival); !}
 
 = War
 
 [? if started : [+ month : month +] [+ year +] ?]
+
+[? if started : Home dissent: [+ show_dissent +] of 100 ([+ change_dissent +] a month) ?]
+
+[? if started : **German fighting force** ?]
+
+[? if started : West: [+ show_force_west +] ?]
+
+[? if started : East: [+ show_force_east +] ?]
+
+[? if started : Reserve: [+ show_force_reserve +] ?]
+
+[? if started : Military funding: [+ war_investment +] of [+ total_investment +] investment (no effect until combat is built) ?]
+
+[? if started : **Training** ?]
+
+[? if started : Men waiting: [+ war_manpower +] of [+ total_manpower +] manpower ?]
+
+[? if started : Ready to train: [+ trainable +], limited by [+ training_limit +] ?]

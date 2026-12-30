@@ -20,11 +20,15 @@ How we build what [ww1-mod-design.md](ww1-mod-design.md) describes. The design d
 | Name | Totaler Krieg | Agreed |
 | Placeholder text | Stubs only, as above | Agreed |
 | More cards than the brief | Yes | Agreed |
-| Which cards | The 15 below | Proposed |
+| Which cards | The 17 below | Proposed |
 | Difficulty modes | One mode: 3-card hand, cards can be returned to hand, saving on (the base game's Normal) | Agreed |
 | Allocation | Manpower and investment move only through cards; tabs are read-only | Proposed |
-| Stockpile | Surplus armaments are stored, and pay for weapons, preparation and equipping recruits | Proposed |
-| Recruits | Men assigned to War are used up as they become fighting force | Proposed |
+| Stockpile | Surplus armaments are stored. They cover the army's needs if output falls short, equip men through Training, and pay for new weapons and preparation | Agreed |
+| Recruits | Men assigned to War wait there until trained, and are used up when they become fighting force | Agreed |
+| Training | Fighting force is created only by playing the Training card, never automatically. Each play is limited by the scarcer of men and weapons | Agreed |
+| War investment | Is military funding: pay and upkeep not covered by armaments. It has no part in training. Funding is compared with the size of the army, and gives a combat bonus or penalty on both fronts, in attack and defence | Proposed |
+| Food | Shown as production and consumption, so later cards can change either one | Agreed |
+| Home tab | First tab: dissent, when revolution is due at the current rate, and how manpower and investment are split | Agreed |
 | Trenches | Both sides have them from the start, no card | Proposed |
 | Combat | No randomness, so the preview matches the result | Proposed |
 | West falls first | Remaining America and submarine events are cancelled | Proposed |
@@ -44,13 +48,15 @@ How we build what [ww1-mod-design.md](ww1-mod-design.md) describes. The design d
 | Factory Labour | Assigning workers to war industry | Move a step of manpower to Armaments, from Agriculture or War | Implied by brief |
 | Conscription | Widening the draft | Add manpower to a sector of your choice. Dissent grows faster from then on | Brief |
 | Taxes | Paying for the war at home | Add investment to a sector of your choice. Dissent grows faster from then on | Brief |
+| Training | Drilling and equipping new units | Turn waiting men and stockpiled weapons into fighting force in the reserve. 1-month cooldown, so a bad draw doesn't cut off reinforcements for long | New |
 
 ### General Staff deck
 
 | Card | Simulates | Effect | Available | Source |
 |---|---|---|---|---|
 | Munitions Contracts | State orders to industry | Move a step of investment to Armaments, from Agriculture or War | Start | Implied by brief |
-| Army Expansion | Raising and training new units | Move a step of manpower or investment to War, from Agriculture or Armaments | Start | Implied by brief |
+| Army Allocation | Sending men to the army | Move a step of manpower to War, from Agriculture or Armaments | Start | Implied by brief |
+| Military Funding | Soldiers' pay and upkeep | Move a step of investment to War, from Agriculture or Armaments. A better-funded army fights better | Start | New |
 | Prioritize a Front | Rail transfers between fronts | Move priority one step: West first, balanced, East first | Start | Brief |
 | Launch an Offensive | A major attack | Pick a front, see modifiers and losses, then commit. 6-month cooldown shared by both fronts | Start | Brief |
 | Artillery Preparation | Massing guns and shells | Spend stockpile. Your next offensive costs you less | Start | New |
@@ -78,23 +84,25 @@ Held back until we have feedback: war bonds, rationing, grain from occupied terr
 - [x] The game builds, starts, and advances month by month
 
 ### 2. Economy and tabs
-- [ ] Tuning block with every placeholder number
-- [ ] Monthly food, armaments, stockpile, reserve and dissent calculations
-- [ ] Agriculture, Armaments and War tabs
-- [ ] Monthly report: what changed and why
-- [ ] Lose at 100 dissent
+- [x] Training card (moved up from phase 4, because the economy can't be tested without it)
+- [x] Tuning block with every placeholder number
+- [x] Monthly food, armaments, stockpile, reserve and dissent calculations
+- [x] Home, Agriculture, Armaments and War tabs
+- [x] Monthly report: what changed and why
+- [x] Lose at 100 dissent
 
 ### 3. War
 - [ ] Monthly attrition on both fronts
 - [ ] Reserve and priority movement
 - [ ] One combat calculation shared by both sides, driven by a modifier table
+- [ ] Military funding as a combat modifier, shown on the War tab
 - [ ] Offensive preview and loss breakdown
 - [ ] Scheduled enemy offensives, then one every six months
 - [ ] Win and lose conditions for both fronts
 
 ### 4. Cards
-- [ ] Home Front deck (5), replacing the two temporary cards in `source/scenes/cards/`
-- [ ] General Staff deck (10)
+- [ ] Home Front deck (the other 5; Training is done in phase 2), replacing the two temporary cards in `source/scenes/cards/`
+- [ ] General Staff deck (11)
 - [ ] Cooldowns, return to hand, and set aside
 - [ ] Declining a weapon card never removes it for good
 
@@ -107,6 +115,7 @@ Held back until we have feedback: war bonds, rationing, grain from occupied terr
 
 ### 6. Balance
 - [ ] Script that plays many full games with fixed strategies
+- [ ] Well-played games are rarely lost only because Training didn't come up
 - [ ] Offensive-only loses
 - [ ] Neglecting food, armaments or the front each loses in its own way
 - [ ] Balanced East-first and West-first can both win
