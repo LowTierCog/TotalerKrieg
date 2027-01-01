@@ -10,3 +10,36 @@ game-over: true
 *Simulates:* the home front breaking.
 
 *Effect:* you lose, because home dissent reached 100. Refresh the page to play again.
+
+@lost_west
+new-page: true
+game-over: true
+
+= Defeat in the West
+
+# TODO(text): Defeat in the West
+*Simulates:* the Western front collapsing.
+
+*Effect:* you lose, because you have no fighting force left in the West. Refresh the page to play again.
+
+@lost_east
+new-page: true
+game-over: true
+
+= Defeat in the East
+
+# TODO(text): Defeat in the East
+*Simulates:* the Eastern front collapsing.
+
+*Effect:* you lose, because you have no fighting force left in the East. Refresh the page to play again.
+
+@victory
+new-page: true
+game-over: true
+
+= Victory
+
+# TODO(text): Victory
+*Simulates:* both enemy fronts collapsing.
+
+*Effect:* you win, because the enemy has no fighting force left on either front. Refresh the page to play again.

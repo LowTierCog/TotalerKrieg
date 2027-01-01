@@ -1,6 +1,7 @@
 title: Status
 is-special: true
 
+# month_actions is above 0 while a card is being played. Its timer has already started then, so it is hidden.
 # The sidebar shows one of the sections below. See the tab buttons in out/html/index.html.
 
 @home
@@ -14,7 +15,7 @@ on-arrival: {! this._runActions(this.game.scenes['economy'].onArrival); !}
 
 [? if started and months_to_revolution > 0 : At this rate, revolution in [+ revolution_month : month +] [+ revolution_year +] ([+ months_to_revolution +] months) ?]
 
-[? if started and arms_shortage > 0 : **Armaments shortage: the army will lose fighting force this month.** ?]
+[? if started and arms_shortage > 0 : **Armaments shortage: the army fights worse.** ?]
 
 [? if started : **Manpower ([+ total_manpower +])** ?]
 
@@ -22,7 +23,7 @@ on-arrival: {! this._runActions(this.game.scenes['economy'].onArrival); !}
 
 [? if started : **Investment ([+ total_investment +])** ?]
 
-[? if started : Agriculture [+ farm_investment +], Armaments [+ arms_investment +], War [+ war_investment +] ?]
+[? if started : Agriculture [+ farm_investment +], Armaments [+ arms_investment +], Military funding [+ war_investment +] ?]
 
 @agriculture
 on-arrival: {! this._runActions(this.game.scenes['economy'].onArrival); !}
@@ -60,9 +61,9 @@ on-arrival: {! this._runActions(this.game.scenes['economy'].onArrival); !}
 
 [? if started : Stockpile: [+ show_stockpile +] ([+ change_arms_balance +] a month) ?]
 
-[? if started and arms_shortage > 0 : **Shortage this month: [+ show_arms_shortage +]. The army will lose fighting force.** ?]
+[? if started and arms_shortage > 0 : **Shortage this month: [+ show_arms_shortage +]. The army fights worse.** ?]
 
-[? if started : Spare weapons stay in the stockpile until Training uses them. ?]
+[? if started : Spare weapons equip waiting men each month. The rest stay in the stockpile. ?]
 
 @war
 on-arrival: {! this._runActions(this.game.scenes['economy'].onArrival); !}
@@ -73,18 +74,42 @@ on-arrival: {! this._runActions(this.game.scenes['economy'].onArrival); !}
 
 [? if started : Home dissent: [+ show_dissent +] of 100 ([+ change_dissent +] a month) ?]
 
-[? if started : **German fighting force** ?]
+[? if started : **Fighting force** ?]
 
-[? if started : West: [+ show_force_west +] ?]
+[? if started and west_open : West: German [+ show_force_west +], enemy [+ show_enemy_west +] ?]
 
-[? if started : East: [+ show_force_east +] ?]
+[? if started and not west_open : West: enemy defeated ?]
+
+[? if started and east_open : East: German [+ show_force_east +], enemy [+ show_enemy_east +] ?]
+
+[? if started and not east_open : East: enemy defeated ?]
 
 [? if started : Reserve: [+ show_force_reserve +] ?]
 
-[? if started : Military funding: [+ war_investment +] of [+ total_investment +] investment (no effect until combat is built) ?]
+[? if started and month_actions = 0 and move_troops_timer > 0 : Troops can be moved again in [+ move_troops_timer +] months ?]
 
-[? if started : **Training** ?]
+[? if started and month_actions = 0 and move_troops_timer <= 0 : Troops can be moved now ?]
 
-[? if started : Men waiting: [+ war_manpower +] of [+ total_manpower +] manpower ?]
+[? if started : **Offensives** ?]
 
-[? if started : Ready to train: [+ trainable +], limited by [+ training_limit +] ?]
+[? if started and month_actions = 0 and offensive_timer > 0 : Next offensive possible in [+ offensive_timer +] months ?]
+
+[? if started and month_actions = 0 and offensive_timer <= 0 : An offensive is possible now ?]
+
+[? if started and weak_points_west and west_open : Weak points identified in the West ?]
+
+[? if started and weak_points_east and east_open : Weak points identified in the East ?]
+
+[? if started : Military funding: [+ war_investment +], army needs [+ show_funding_need +] ([+ change_funding_effect +]% in combat) ?]
+
+[? if started and dissent_from_unpaid > 0 : **Unpaid soldiers: dissent [+ change_dissent_from_unpaid +] a month** ?]
+
+[? if started and arms_shortage > 0 : **Armaments shortage: the army fights worse.** ?]
+
+[? if started : **New fighting force** ?]
+
+[? if started : Men waiting: [+ war_manpower +] (+[+ show_recruits +] recruits a month) ?]
+
+[? if started : Armaments stockpile: [+ show_stockpile +] ([+ change_arms_balance +] a month) ?]
+
+[? if started : Joining the reserve this month: [+ show_new_force +], limited by [+ new_force_limit +] ?]

@@ -32,12 +32,13 @@ The sidebar has three tabs: **Agriculture, Armaments and War**.
 ### Armaments
 
 - Output depends on manpower and investment.
-- If output falls below what the army consumes, Germany loses fighting force. The bigger the gap, the bigger the loss.
+- If output and the stockpile fall below what the army consumes, Germany fights worse in attack and defence. The bigger the gap, the bigger the penalty.
 
 ### War
 
 - Shows German and enemy fighting force on each front, Germany's reserve, and German home dissent.
-- Manpower and investment here, together with armaments, create new fighting force. It goes into the reserve first.
+- Manpower here waits in a stockpile, and some recruits join it every month. Waiting men and spare armaments automatically become new fighting force, which goes into the reserve first.
+- Investment here is **military funding**: pay and other costs outside armaments. Being above or below the army's needs gives a combat bonus or penalty in steps, from -20% to +10%. Going more than 10% over adds nothing, because morale is already high. A shortage worse than 20% also raises home dissent, as soldiers form councils or abandon their posts.
 
 **Fighting force** is shown as a number for each side on each front. It is a single value that stands in for army size, morale and troop quality, which the MVP does not track separately.
 
@@ -45,24 +46,25 @@ The sidebar has three tabs: **Agriculture, Armaments and War**.
 
 There are two fronts, **West** (France and Britain) and **East** (Russia). Each enemy has its own fighting force. Germany's is split into three pools: **West, East and Reserve**.
 
-Both sides defend by default. Every month they slowly wear each other down without player input. The player shapes the war through two cards:
+Each side can have at most 100 fighting force on a front, and the reserve has no limit. Fighting force is only lost when someone launches an offensive. Once both sides are at the cap, winning means replenishing faster than the enemy does. The enemy gains a constant amount on each front every month. The player shapes the war through two cards:
 
-- **Launch an offensive:** attack on one front. It can be played once every six months, and that limit is shared between fronts. Attacking in the East means not attacking in the West.
-- **Prioritize a front:** move Germany's priority one step between West first, balanced and East first.
+- **Launch an offensive:** attack on one front. It can be played once every six months, and that limit is shared between fronts. Attacking in the East means not attacking in the West. Setting the card aside also uses up the six months.
+  - A **major** offensive doubles the losses on both sides, so it suits a temporary edge.
+  - A **minor** offensive finds weak points, a mild bonus to the next offensive on that front.
+- **Move troops:** move an amount of fighting force between West, East and reserve. It can be played once every six months, so the player has to be deliberate about which front to reinforce.
 
 ### The reserve
 
-The reserve holds fighting force that isn't on a front yet. It doesn't fight or take losses.
+The reserve is where new troops wait before they are sent somewhere. It doesn't fight or take losses.
 
 - **What goes in:** new fighting force from conscription and armaments, and the troops freed when an enemy front collapses.
-- **What comes out:** each month, part of the reserve moves to the fronts according to the current priority.
-- **Changing priority:** troops already on a front move gradually too, passing through the reserve on the way.
+- **What comes out:** only what the player sends to a front with the Move Troops card. Nothing moves on its own.
 
-Because moving takes time, the player has to set the priority and build up a front before launching an offensive there. Building up one front leaves the other thinner when the enemy attacks.
+Because troops can only be moved every six months, the player has to plan ahead and build up a front before launching an offensive there. Building up one front leaves the other thinner when the enemy attacks.
 
 ### How an offensive resolves
 
-Every offensive, German or enemy, triggers the same combat calculation. It starts from the fighting force on each side, applies the modifiers in play, and inflicts losses on both the attacker and the defender.
+Every offensive, German or enemy, triggers the same combat calculation. It starts from the fighting force on each side, applies the modifiers in play, and inflicts losses on both the attacker and the defender. Losses scale with the size of the opposing force.
 
 | Modifier | Effect |
 |---|---|
@@ -70,7 +72,10 @@ Every offensive, German or enemy, triggers the same combat calculation. It start
 | Tanks | Attacker loses less |
 | Gas | Defender loses more |
 | Gas masks | Cancel the effect of gas |
-| Armaments shortage | Attacker loses more |
+| Stormtrooper tactics | Weaken the defender's trenches |
+| Weak points identified | Defender loses more |
+| Armaments shortage | Germany loses more and inflicts less, in attack and defence |
+| Military funding | Germany fights better or worse, in attack and defence |
 
 Guidelines:
 
@@ -89,14 +94,17 @@ Weapons become available on roughly their historical dates. The dates are the sa
 | Gas | Spring 1915 |
 | Gas masks | Later in 1915 |
 | Tanks | Autumn 1916 |
+| Stormtrooper tactics (Germany only) | Autumn 1917 |
 
-Once a weapon is available, Germany gets it by playing a card and spending resources. The enemy gets it automatically.
+Once a weapon is available, Germany adopts it by playing a card, once. It makes the army more effective and raises its monthly armaments needs. The enemy gets weapons automatically.
+
+Stormtrooper tactics stand for what generals worked out near the end of the war: precise artillery, concentrated forces, and officers making decisions instead of following rigid plans.
 
 Gas is strongest in the short window before masks arrive.
 
 ### Enemy offensives
 
-The enemy attacks on set dates that mirror historical battles:
+The enemy attacks on set dates that mirror historical battles. Each one is an event, with no warning beforehand:
 
 | Date | Front | Offensive |
 |---|---|---|
@@ -113,10 +121,11 @@ The enemy attacks on set dates that mirror historical battles:
 
 ## Raising more resources
 
-- **Conscription** adds manpower. Men assigned to War become new fighting force in the reserve once armaments can equip them.
+- **Conscription** brings in more recruits every month.
+- **Recruitment drives** add manpower in one of three ways: an appeal, cash incentives that cost investment, or aggressive recruitment that gets more men but raises dissent. Each way works three times.
 - **Taxes** add investment.
 
-Both make home dissent grow faster from then on. They solve today's shortage by making the long war harder to survive.
+Conscription and taxes make home dissent grow faster from then on. They solve today's shortage by making the long war harder to survive.
 
 ## Special card
 
@@ -138,7 +147,7 @@ Submarine warfare is decided through events, not cards. While it is active, it s
 - **Resume:** the benefit returns, and America joins in April 1917, the historical date.
 - **Refuse:** America stays out for another year and joins in spring 1918.
 
-When America joins, the enemy's fighting force in the West increases greatly.
+When America joins, the enemy's replenishment in the West rises sharply once its troops reach Europe.
 
 ### Revolution in Russia
 
@@ -147,7 +156,7 @@ Revolution can happen only when both of these are true:
 - It is early 1917 or later.
 - Germany is winning in the East by a wide margin.
 
-If Germany isn't far enough ahead by then, the revolution is delayed until it is. Revolution makes the Lenin card available.
+If Germany isn't far enough ahead by then, the revolution is delayed until it is. Revolution slows Russia's replenishment and makes the Lenin card available.
 
 ## Winning and losing
 
@@ -157,6 +166,7 @@ If Germany isn't far enough ahead by then, the revolution is delayed until it is
 
 ## Not in the MVP
 
+- Monthly losses from attrition and disease
 - Separate tracking of morale, troop quality and army size
 - Enemy home dissent
 - Individual trackers for Austria-Hungary, the Ottomans, Italy or other countries

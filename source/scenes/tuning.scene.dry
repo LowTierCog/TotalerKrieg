@@ -10,13 +10,16 @@ Q.start = {
     food_consumption: 100,  // food the country eats each month
     arms_manpower: 30,
     arms_investment: 45,
-    war_manpower: 25,       // men waiting to be trained
-    war_investment: 25,     // military funding. Will affect combat from phase 3.
+    war_manpower: 25,       // men waiting for weapons
+    war_investment: 25,     // military funding: pay and upkeep, apart from armaments
     stockpile: 10,          // spare weapons
     // German fighting force
     force_west: 100,
     force_east: 60,
     force_reserve: 10,
+    // enemy fighting force
+    enemy_west: 100,
+    enemy_east: 90,
     dissent: 5,
     dissent_extra: 0        // added every month. Conscription and taxes raise it.
 };
@@ -31,10 +34,53 @@ Q.rules = {
 
     arms_rate: 1,
     arms_per_force: 0.15,   // weapons used each month per point of German fighting force
-    loss_per_shortage: 0.5, // fighting force lost per weapon the army is short
 
-    weapons_per_man: 1,     // stockpile spent to train one man
+    // New fighting force. Each month, waiting men and spare weapons turn into reserve.
+    recruits: 3,            // men who join the waiting pool every month
+    weapons_per_man: 1,     // stockpile spent to equip one man
     force_per_man: 1,
-    training_cooldown: 1    // full months before the card can be drawn again
+
+    // Movement
+    front_cap: 100,         // most fighting force either side can have on one front
+    move_troops_cooldown: 6, // months until the card can be played again
+    move_max: 30,           // most fighting force one card can move
+    move_step: 10,          // the smaller amounts offered are one and two steps
+    front_minimum: 10,      // troops that can't be moved off an open front
+
+    enemy_replenish: {west: 3, east: 2}, // enemy fighting force gained each month
+
+    // Combat. Losses = loss_rate * opposing fighting force * modifiers.
+    offensive_cooldown: 6,  // months until the card can be played again
+    loss_rate: 0.15,
+    major: 2,               // a major offensive multiplies both sides' losses by this
+    trenches: {west: 1.3, east: 1.1}, // multiplies the attacker's losses
+    weak_points: 0.15,      // extra enemy losses in the next offensive after a minor one
+    shortage_penalty: 0.5,  // when the army gets no weapons at all. Scales down with the shortage.
+    funding_per_force: 0.14, // military funding needed per point of German fighting force
+    // gap: military funding above or below the army's needs, as a share of them
+    // effect: the combat bonus or penalty once the gap is at least that big
+    funding_steps: [
+        {gap: -0.2, effect: -0.2},
+        {gap: -0.1, effect: -0.1},
+        {gap: -0.05, effect: -0.05},
+        {gap: 0.05, effect: 0.05},
+        {gap: 0.1, effect: 0.1}
+    ],
+    unpaid_gap: 0.2,        // a funding shortage bigger than this also causes dissent
+    dissent_per_unpaid: 0.05, // monthly dissent for each 1% of shortage beyond that
+
+    // Enemy offensives. Each id has an event in events/enemy_offensives.scene.dry.
+    enemy_offensives: [
+        {id: 'champagne',      year: 1915, month: 9, front: 'west', size: 'major'},
+        {id: 'brusilov',       year: 1916, month: 6, front: 'east', size: 'major'},
+        {id: 'somme',          year: 1916, month: 7, front: 'west', size: 'major'},
+        {id: 'nivelle',        year: 1917, month: 4, front: 'west', size: 'major'},
+        {id: 'kerensky',       year: 1917, month: 7, front: 'east', size: 'major'},
+        {id: 'passchendaele',  year: 1917, month: 8, front: 'west', size: 'major'},
+        {id: 'hundred_days',   year: 1918, month: 8, front: 'west', size: 'major'}
+    ],
+    // once no scheduled offensives are left on an open front
+    repeat_every: 6,        // months
+    repeat_size: 'minor'
 };
 !}

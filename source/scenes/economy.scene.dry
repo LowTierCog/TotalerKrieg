@@ -1,7 +1,7 @@
 title: Economy
 on-arrival: {!
 // Works out this month's economy from the current allocation, without changing it.
-// The tabs, the Training card and the monthly turn all use these results, so they always agree.
+// The tabs, combat and the monthly turn all use these results, so they always agree.
 if (!Q.started) { return; }
 this._runActions(this.game.scenes['tuning'].onArrival);
 var R = Q.rules;
@@ -13,19 +13,33 @@ Q.food_gap = Math.max(0, 100 * (1 - Q.food_production / Q.food_consumption));
 Q.dissent_from_food = Q.food_gap * R.dissent_per_gap;
 
 Q.arms_output = R.arms_rate * Math.sqrt(Q.arms_manpower * Q.arms_investment);
-Q.arms_need = R.arms_per_force * (Q.force_west + Q.force_east + Q.force_reserve);
+var army = Q.force_west + Q.force_east + Q.force_reserve;
+Q.arms_need = R.arms_per_force * army;
 Q.arms_balance = Q.arms_output - Q.arms_need;
-// the stockpile covers a shortfall first. Only what is still missing hurts the army.
+// the stockpile covers a shortfall first. Only what is still missing hurts the army in combat.
 Q.arms_shortage = Math.max(0, -(Q.stockpile + Q.arms_balance));
+Q.shortage_effect = Q.arms_need > 0 ? R.shortage_penalty * Q.arms_shortage / Q.arms_need : 0;
 
-// what one Training card would do now
-var men = Math.floor(Q.war_manpower);
-var weapons = Math.floor(Q.stockpile / R.weapons_per_man);
-Q.trainable = Math.min(men, weapons);
-Q.training_limit = men <= weapons ? 'men' : 'weapons';
+// military funding: a combat bonus or penalty in steps. The biggest step reached counts.
+Q.funding_need = R.funding_per_force * army;
+var gap = Q.funding_need > 0 ? Math.round(1000 * (Q.war_investment / Q.funding_need - 1)) / 1000 : 0;
+Q.funding_effect = 0;
+for (var step of R.funding_steps) {
+    var reached = step.gap > 0 ? gap >= step.gap : gap <= step.gap;
+    if (reached && Math.abs(step.effect) > Math.abs(Q.funding_effect)) { Q.funding_effect = step.effect; }
+}
+// soldiers left unpaid form councils or desert
+Q.dissent_from_unpaid = Math.max(0, -gap - R.unpaid_gap) * 100 * R.dissent_per_unpaid;
+
+// men equipped at the end of this month, once recruits arrive and the army has its weapons
+var men = Math.floor(Q.war_manpower + R.recruits);
+var weapons = Math.floor(Math.max(0, Q.stockpile + Q.arms_balance) / R.weapons_per_man);
+Q.men_equipped = Math.min(men, weapons);
+Q.new_force = Q.men_equipped * R.force_per_man;
+Q.new_force_limit = men <= weapons ? 'men' : 'weapons';
 
 // when home dissent reaches 100 if nothing changes
-var rise = Q.dissent_from_food + Q.dissent_extra;
+var rise = Q.dissent_from_food + Q.dissent_from_unpaid + Q.dissent_extra;
 Q.months_to_revolution = rise > 0 ? Math.ceil((100 - Q.dissent) / rise) : 0;
 var months = Q.month - 1 + Q.months_to_revolution;
 Q.revolution_month = months % 12 + 1;
@@ -36,12 +50,16 @@ Q.total_investment = Q.farm_investment + Q.arms_investment + Q.war_investment;
 
 // rounded text for display: show_x is x with one decimal, change_x also has a sign
 for (var x of ['food_production', 'food_consumption', 'arms_output', 'arms_need', 'arms_shortage', 'stockpile',
-               'dissent', 'force_west', 'force_east', 'force_reserve']) {
+               'dissent', 'force_west', 'force_east', 'force_reserve', 'enemy_west', 'enemy_east',
+               'new_force', 'funding_need']) {
     Q['show_' + x] = Q[x].toFixed(1);
 }
-for (var y of ['arms_balance', 'dissent_from_food', 'dissent_extra']) {
+for (var y of ['arms_balance', 'dissent_from_food', 'dissent_from_unpaid', 'dissent_extra']) {
     Q['change_' + y] = (Q[y] < 0 ? '' : '+') + Q[y].toFixed(1);
 }
 Q.change_dissent = '+' + rise.toFixed(1);
 Q.show_blockade = Math.round(R.blockade * 100);
+var percent = Math.round(Q.funding_effect * 100);
+Q.change_funding_effect = (percent < 0 ? '' : '+') + percent;
+Q.show_recruits = R.recruits;
 !}

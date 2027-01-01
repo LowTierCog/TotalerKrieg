@@ -1,0 +1,104 @@
+title: Combat
+on-arrival: {!
+// Works out the losses from one offensive, without changing anything. Both sides use it.
+// Set these first:
+//   Q.battle_attacker  'germany' or 'enemy'
+//   Q.battle_front     'west' or 'east'
+//   Q.battle_size      'minor' or 'major'
+// For a preview, run this scene. To fight the battle, go to combat.result.
+this._runActions(this.game.scenes['economy'].onArrival);
+var R = Q.rules;
+var front = Q.battle_front;
+var german_attack = Q.battle_attacker == 'germany';
+
+// The modifier table. To add a modifier, add a row.
+//   side: whose troops it affects
+//   taken, inflicted: multiply the losses that side takes and inflicts
+var modifiers = [
+    {name: 'Trenches', active: true,
+     side: Q.battle_attacker, taken: R.trenches[front], inflicted: 1},
+    {name: 'Weak points identified', active: german_attack && Q['weak_points_' + front],
+     side: 'germany', taken: 1, inflicted: 1 + R.weak_points},
+    {name: 'Armaments shortage', active: Q.shortage_effect > 0,
+     side: 'germany', taken: 1 + Q.shortage_effect, inflicted: 1 - Q.shortage_effect},
+    {name: 'Military funding', active: Math.round(Q.funding_effect * 100) != 0,
+     side: 'germany', taken: 1 - Q.funding_effect, inflicted: 1 + Q.funding_effect}
+];
+
+var describe = function(who, multiplier) {
+    var percent = Math.round((multiplier - 1) * 100);
+    return percent ? who + ' losses ' + (percent > 0 ? '+' : '') + percent + '%' : '';
+};
+var size = Q.battle_size == 'major' ? R.major : 1;
+var german = size;
+var enemy = size;
+var lines = [];
+for (var m of modifiers) {
+    if (!m.active) { continue; }
+    var on_german = m.side == 'germany' ? m.taken : m.inflicted;
+    var on_enemy = m.side == 'germany' ? m.inflicted : m.taken;
+    german *= on_german;
+    enemy *= on_enemy;
+    lines.push(m.name + ': ' +
+        [describe('German', on_german), describe('enemy', on_enemy)].filter(Boolean).join(', '));
+}
+Q.battle_modifiers = lines.join('</p><p>'); // one paragraph each
+
+var round = function(x) { return Math.round(x * 10) / 10; };
+Q.battle_german_loss = Math.min(Q['force_' + front], round(R.loss_rate * Q['enemy_' + front] * german));
+Q.battle_enemy_loss = Math.min(Q['enemy_' + front], round(R.loss_rate * Q['force_' + front] * enemy));
+
+Q.show_major = R.major;
+Q.battle_front_name = front == 'west' ? 'West' : 'East';
+Q.show_battle_force = Q['force_' + front].toFixed(1);
+Q.show_battle_enemy = Q['enemy_' + front].toFixed(1);
+Q.show_battle_german_loss = Q.battle_german_loss.toFixed(1);
+Q.show_battle_enemy_loss = Q.battle_enemy_loss.toFixed(1);
+!}
+
+@result
+on-arrival: {!
+this._runActions(this.game.scenes['combat'].onArrival);
+var front = Q.battle_front;
+var round = function(x) { return Math.round(x * 10) / 10; };
+Q['force_' + front] = round(Q['force_' + front] - Q.battle_german_loss);
+Q['enemy_' + front] = round(Q['enemy_' + front] - Q.battle_enemy_loss);
+Q.show_force_left = Q['force_' + front].toFixed(1);
+Q.show_enemy_left = Q['enemy_' + front].toFixed(1);
+
+if (Q.battle_attacker == 'germany') {
+    // the bonus is used up by any offensive. Only a minor one finds new weak points.
+    Q['weak_points_' + front] = Q.battle_size == 'minor' ? 1 : 0;
+} else {
+    Q.enemy_offensive = '';
+    Q.last_enemy_offensive = Q.time;
+}
+
+// if both sides break at once, Germany loses
+Q.front_won = 0;
+if (Q['force_' + front] <= 0) {
+    Q.outcome = 'lost_' + front;
+} else if (Q['enemy_' + front] <= 0) {
+    Q.front_won = 1;
+    Q[front + '_open'] = 0;
+    Q.force_reserve = round(Q.force_reserve + Q['force_' + front]);
+    Q['force_' + front] = 0;
+    if (!Q.west_open && !Q.east_open) {
+        Q.outcome = 'victory';
+    }
+}
+!}
+
+**Losses**
+
+German: [+ show_battle_german_loss +] of [+ show_battle_force +], leaving [+ show_force_left +].
+
+Enemy: [+ show_battle_enemy_loss +] of [+ show_battle_enemy +], leaving [+ show_enemy_left +].
+
+**Modifiers**
+
+[+ battle_modifiers +]
+
+[? if battle_size = "major" : Major offensive: losses on both sides multiplied by [+ show_major +]. ?]
+
+[? if front_won : **The enemy is defeated in the [+ battle_front_name +].** German troops there move to the reserve. ?]

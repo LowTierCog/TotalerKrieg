@@ -1,0 +1,130 @@
+title: Enemy offensives
+
+# One event per enemy offensive. Dates, fronts and sizes are in tuning.scene.dry.
+# enemy_schedule.scene.dry picks the event, and combat.result works out the losses.
+
+@champagne
+title: Champagne and Artois
+new-page: true
+tags: event
+view-if: enemy_offensive = "champagne"
+go-to: combat.result
+
+= Champagne and Artois
+
+# TODO(text): Champagne and Artois
+*Simulates:* the French and British attacks of autumn 1915.
+
+*Effect:* an enemy offensive in the West.
+
+@brusilov
+title: Brusilov Offensive
+new-page: true
+tags: event
+view-if: enemy_offensive = "brusilov"
+go-to: combat.result
+
+= Brusilov Offensive
+
+# TODO(text): Brusilov Offensive
+*Simulates:* the Russian attack of summer 1916.
+
+*Effect:* an enemy offensive in the East.
+
+@somme
+title: The Somme
+new-page: true
+tags: event
+view-if: enemy_offensive = "somme"
+go-to: combat.result
+
+= The Somme
+
+# TODO(text): The Somme
+*Simulates:* the British and French attack of summer 1916.
+
+*Effect:* an enemy offensive in the West.
+
+@nivelle
+title: Arras and Nivelle
+new-page: true
+tags: event
+view-if: enemy_offensive = "nivelle"
+go-to: combat.result
+
+= Arras and Nivelle
+
+# TODO(text): Arras and Nivelle
+*Simulates:* the British and French attacks of spring 1917.
+
+*Effect:* an enemy offensive in the West.
+
+@kerensky
+title: Kerensky Offensive
+new-page: true
+tags: event
+view-if: enemy_offensive = "kerensky"
+go-to: combat.result
+
+= Kerensky Offensive
+
+# TODO(text): Kerensky Offensive
+*Simulates:* the last Russian attack, in summer 1917.
+
+*Effect:* an enemy offensive in the East.
+
+@passchendaele
+title: Passchendaele
+new-page: true
+tags: event
+view-if: enemy_offensive = "passchendaele"
+go-to: combat.result
+
+= Passchendaele
+
+# TODO(text): Passchendaele
+*Simulates:* the British attack in Flanders in summer 1917.
+
+*Effect:* an enemy offensive in the West.
+
+@hundred_days
+title: Hundred Days
+new-page: true
+tags: event
+view-if: enemy_offensive = "hundred_days"
+go-to: combat.result
+
+= Hundred Days
+
+# TODO(text): Hundred Days
+*Simulates:* the Allied attacks of summer 1918.
+
+*Effect:* an enemy offensive in the West.
+
+@repeat_west
+title: Enemy offensive in the West
+new-page: true
+tags: event
+view-if: enemy_offensive = "repeat_west"
+go-to: combat.result
+
+= Enemy offensive in the West
+
+# TODO(text): Enemy offensive in the West
+*Simulates:* the war continuing past the historical battles.
+
+*Effect:* an enemy offensive in the West.
+
+@repeat_east
+title: Enemy offensive in the East
+new-page: true
+tags: event
+view-if: enemy_offensive = "repeat_east"
+go-to: combat.result
+
+= Enemy offensive in the East
+
+# TODO(text): Enemy offensive in the East
+*Simulates:* the war continuing past the historical battles.
+
+*Effect:* an enemy offensive in the East.

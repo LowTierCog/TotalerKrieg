@@ -1,0 +1,139 @@
+title: Move Troops
+new-page: true
+is-card: true
+tags: general_staff
+view-if: move_troops_timer <= 0
+on-arrival: {!
+Q.month_actions += 1;
+// Setting the card aside also starts this timer. Returning it to hand clears it.
+Q.move_troops_timer = Q.rules.move_troops_cooldown;
+!}
+go-to: routes
+
+@routes
+new-page: true
+on-arrival: {!
+// the most that can move between each pair, as Q.move_<from>_<to>
+var R = Q.rules;
+for (var from of ['west', 'east', 'reserve']) {
+    for (var to of ['west', 'east', 'reserve']) {
+        var spare = Q['force_' + from] - (from == 'reserve' ? 0 : R.front_minimum);
+        var room = to == 'reserve' ? Infinity : R.front_cap - Q['force_' + to];
+        Q['move_' + from + '_' + to] = Math.max(0, Math.round(10 * Math.min(R.move_max, spare, room)) / 10);
+    }
+}
+this._runActions(this.game.scenes['economy'].onArrival);
+Q.show_move_max = R.move_max;
+!}
+
+= Move Troops
+
+# TODO(text): Move Troops card
+*Simulates:* moving troops between fronts by rail.
+
+*Effect:* moves up to [+ show_move_max +] fighting force at once.
+
+West [+ show_force_west +], East [+ show_force_east +], reserve [+ show_force_reserve +].
+
+- @reserve_west
+- @reserve_east
+- @west_east
+- @east_west
+- @west_reserve
+- @east_reserve
+- @set_aside
+- @return_to_hand
+
+@reserve_west
+title: From the reserve to the West
+view-if: west_open = 1
+choose-if: move_reserve_west > 0
+unavailable-subtitle: No troops to spare, or no room.
+on-arrival: move_from = "reserve"; move_to = "west"
+go-to: amount
+
+@reserve_east
+title: From the reserve to the East
+view-if: east_open = 1
+choose-if: move_reserve_east > 0
+unavailable-subtitle: No troops to spare, or no room.
+on-arrival: move_from = "reserve"; move_to = "east"
+go-to: amount
+
+@west_east
+title: From the West to the East
+view-if: west_open = 1 and east_open = 1
+choose-if: move_west_east > 0
+unavailable-subtitle: No troops to spare, or no room.
+on-arrival: move_from = "west"; move_to = "east"
+go-to: amount
+
+@east_west
+title: From the East to the West
+view-if: east_open = 1 and west_open = 1
+choose-if: move_east_west > 0
+unavailable-subtitle: No troops to spare, or no room.
+on-arrival: move_from = "east"; move_to = "west"
+go-to: amount
+
+@west_reserve
+title: From the West to the reserve
+view-if: west_open = 1
+choose-if: move_west_reserve > 0
+unavailable-subtitle: No troops to spare, or no room.
+on-arrival: move_from = "west"; move_to = "reserve"
+go-to: amount
+
+@east_reserve
+title: From the East to the reserve
+view-if: east_open = 1
+choose-if: move_east_reserve > 0
+unavailable-subtitle: No troops to spare, or no room.
+on-arrival: move_from = "east"; move_to = "reserve"
+go-to: amount
+
+@amount
+new-page: true
+on-arrival: {!
+var names = {west: 'the West', east: 'the East', reserve: 'the reserve'};
+Q.move_from_name = names[Q.move_from];
+Q.move_to_name = names[Q.move_to];
+Q.move_most = Q['move_' + Q.move_from + '_' + Q.move_to];
+Q.show_move_most = Q.move_most.toFixed(1);
+Q.move_one = Q.rules.move_step;
+Q.move_two = Q.rules.move_step * 2;
+!}
+
+= From [+ move_from_name +] to [+ move_to_name +]
+
+- @one
+- @two
+- @most
+- @routes: Choose a different move
+- @set_aside
+- @return_to_hand
+
+@one
+title: Move [+ move_one +]
+view-if: move_one < move_most
+on-arrival: move_amount = move_one
+go-to: move
+
+@two
+title: Move [+ move_two +]
+view-if: move_two < move_most
+on-arrival: move_amount = move_two
+go-to: move
+
+@most
+title: Move [+ show_move_most +], the most possible
+on-arrival: move_amount = move_most
+go-to: move
+
+@move
+on-arrival: {!
+var round = function(x) { return Math.round(x * 10) / 10; };
+Q['force_' + Q.move_from] = round(Q['force_' + Q.move_from] - Q.move_amount);
+Q['force_' + Q.move_to] = round(Q['force_' + Q.move_to] + Q.move_amount);
+!}
+go-to: root

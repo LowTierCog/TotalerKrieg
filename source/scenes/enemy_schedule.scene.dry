@@ -1,0 +1,26 @@
+title: Enemy schedule
+on-arrival: {!
+// Decides whether the enemy attacks this month. Runs when a new month starts.
+// The result is Q.enemy_offensive, which makes the matching event appear.
+this._runActions(this.game.scenes['tuning'].onArrival);
+var R = Q.rules;
+Q.enemy_offensive = '';
+var scheduled_left = false;
+for (var o of R.enemy_offensives) {
+    if (!Q[o.front + '_open']) { continue; }
+    var months_away = (o.year - Q.year) * 12 + o.month - Q.month;
+    if (months_away == 0) {
+        Q.enemy_offensive = o.id;
+        Q.battle_front = o.front;
+        Q.battle_size = o.size;
+    }
+    if (months_away >= 0) { scheduled_left = true; }
+}
+if (!scheduled_left && (Q.west_open || Q.east_open) &&
+        Q.time - Q.last_enemy_offensive >= R.repeat_every) {
+    Q.battle_front = Q.west_open ? 'west' : 'east';
+    Q.battle_size = R.repeat_size;
+    Q.enemy_offensive = 'repeat_' + Q.battle_front;
+}
+if (Q.enemy_offensive) { Q.battle_attacker = 'enemy'; }
+!}

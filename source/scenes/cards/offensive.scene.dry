@@ -1,0 +1,92 @@
+title: Launch an Offensive
+new-page: true
+is-card: true
+tags: general_staff
+view-if: offensive_timer <= 0
+on-arrival: {!
+Q.month_actions += 1;
+// Setting the card aside also starts this timer. Returning it to hand clears it.
+Q.offensive_timer = Q.rules.offensive_cooldown;
+Q.offensive_front = '';
+!}
+
+= Launch an Offensive
+
+# TODO(text): Launch an Offensive card
+*Simulates:* a planned attack on one front.
+
+*Effect:* both sides lose fighting force. Pick a front to see the losses before committing.
+
+- @west
+- @east
+- @set_aside
+- @return_to_hand
+
+@west
+title: Plan an offensive in the West
+view-if: west_open = 1 and offensive_front != "west"
+on-arrival: offensive_front = "west"
+go-to: preview
+
+@east
+title: Plan an offensive in the East
+view-if: east_open = 1 and offensive_front != "east"
+on-arrival: offensive_front = "east"
+go-to: preview
+
+@preview
+new-page: true
+on-arrival: {!
+Q.battle_attacker = 'germany';
+Q.battle_front = Q.offensive_front;
+Q.preview_loses_war = 0;
+for (var size of ['minor', 'major']) {
+    Q.battle_size = size;
+    this._runActions(this.game.scenes['combat'].onArrival);
+    Q['preview_' + size + '_german'] = Q.show_battle_german_loss;
+    Q['preview_' + size + '_enemy'] = Q.show_battle_enemy_loss;
+    if (Q.battle_german_loss >= Q['force_' + Q.battle_front]) { Q.preview_loses_war = 1; }
+}
+Q.show_weak_points = Math.round(Q.rules.weak_points * 100);
+!}
+
+= Offensive in the [+ battle_front_name +]
+
+Fighting force: German [+ show_battle_force +], enemy [+ show_battle_enemy +].
+
+**Modifiers**
+
+[+ battle_modifiers +]
+
+**Expected losses**
+
+Minor: German [+ preview_minor_german +], enemy [+ preview_minor_enemy +].
+
+Major: German [+ preview_major_german +], enemy [+ preview_major_enemy +].
+
+[? if preview_loses_war : **Losing all your fighting force on a front loses the war.** ?]
+
+- @minor
+- @major
+- @west
+- @east
+- @set_aside
+- @return_to_hand
+
+@minor
+title: Minor offensive
+subtitle: Finds weak points: enemy losses +[+ show_weak_points +]% in your next offensive on this front.
+new-page: true
+on-arrival: battle_size = "minor"
+go-to: combat.result
+
+= Minor offensive in the [+ battle_front_name +]
+
+@major
+title: Major offensive
+subtitle: Multiplies the losses on both sides by [+ show_major +].
+new-page: true
+on-arrival: battle_size = "major"
+go-to: combat.result
+
+= Major offensive in the [+ battle_front_name +]

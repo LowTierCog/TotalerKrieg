@@ -3,7 +3,9 @@ new-page: true
 on-arrival: {!
 // Everything monthly goes inside this block. This scene also runs after events
 // and after a card is returned to hand, when no month has passed.
-if (Q.month_actions >= 1) {
+// A lost front ends the game at once. After a victory the month still plays out,
+// because a revolution in the same month counts as a defeat.
+if (Q.month_actions >= 1 && !(Q.outcome && Q.outcome != 'victory')) {
     Q.month_actions = 0;
     this._runActions(this.game.scenes['month'].onArrival);
     Q.time += 1;
@@ -17,12 +19,15 @@ if (Q.month_actions >= 1) {
             Q[timer + '_timer'] -= 1;
         }
     }
+    this._runActions(this.game.scenes['enemy_schedule'].onArrival);
 }
+if (Q.dissent >= 100 && !Q.outcome.startsWith('lost')) { Q.outcome = 'revolution'; }
 // go to the events list only if an event is available
 var choices = this._compileChoices(this.game.scenes['post_event.events_choice']);
 Q.has_event = (choices && choices.length && choices[0].title != "Continue...") ? 1 : 0;
+Q.playing = Q.outcome ? 0 : 1;
 !}
-go-to: game_over.revolution if dissent >= 100; events_choice if has_event = 1 and dissent < 100; main if has_event = 0 and dissent < 100
+go-to: game_over.revolution if outcome = "revolution"; game_over.lost_west if outcome = "lost_west"; game_over.lost_east if outcome = "lost_east"; game_over.victory if outcome = "victory"; events_choice if playing = 1 and has_event = 1; main if playing = 1 and has_event = 0
 
 = [+ month : month +] [+ year +]
 
@@ -32,11 +37,13 @@ go-to: game_over.revolution if dissent >= 100; events_choice if has_event = 1 an
 
 [? if report : Dissent: [+ report_dissent_change +], now [+ report_dissent +] of 100. Hunger [+ report_dissent_food +], conscription and taxes [+ report_dissent_extra +]. ?]
 
+[? if report and report_unpaid > 0 : Unpaid soldiers added [+ report_dissent_unpaid +] of that dissent. ?]
+
 [? if report : Armaments: produced [+ report_arms +], consumed [+ report_arms_used +]. Stockpile now [+ report_stockpile +]. ?]
 
-[? if report and report_shortage > 0 : **Armaments shortage:** the army was [+ report_shortage_shown +] short. Fighting force lost: West [+ report_loss_west +], East [+ report_loss_east +]. ?]
+[? if report and report_shortage > 0 : **Armaments shortage:** the army was [+ report_shortage_shown +] short. ?]
 
-[? if report and report_trained > 0 : Training: [+ report_trained +] fighting force joined the reserve. ?]
+[? if report : New fighting force: [+ report_new_force +] joined the reserve. ?]
 
 @events_choice
 

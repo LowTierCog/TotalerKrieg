@@ -1,18 +1,26 @@
 title: Month
 on-arrival: {!
-// Plays out one month: food, dissent, armaments. Runs once per month from post_event.
+// Plays out one month: dissent, armaments, new troops, enemy replenishment. Runs once per month from post_event.
+// Offensives are not here: they resolve in combat.scene.dry when they are launched.
 this._runActions(this.game.scenes['economy'].onArrival);
 var R = Q.rules;
 
-Q.dissent = Math.min(100, Q.dissent + Q.dissent_from_food + Q.dissent_extra);
+Q.dissent = Math.min(100, Q.dissent + Q.dissent_from_food + Q.dissent_from_unpaid + Q.dissent_extra);
 
-Q.stockpile = Math.max(0, Q.stockpile + Q.arms_balance);
-var loss = Q.arms_shortage * R.loss_per_shortage;
-var fronts = Q.force_west + Q.force_east;
-var loss_west = fronts > 0 ? Math.min(Q.force_west, loss * Q.force_west / fronts) : 0;
-var loss_east = fronts > 0 ? Math.min(Q.force_east, loss * Q.force_east / fronts) : 0;
-Q.force_west -= loss_west;
-Q.force_east -= loss_east;
+// the army's own needs come first, then spare weapons equip waiting men
+Q.stockpile = Math.max(0, Q.stockpile + Q.arms_balance) - Q.men_equipped * R.weapons_per_man;
+Q.war_manpower += R.recruits - Q.men_equipped;
+Q.force_reserve += Q.new_force;
+
+for (var front of ['west', 'east']) {
+    if (Q[front + '_open']) {
+        Q['enemy_' + front] = Math.min(R.front_cap, Q['enemy_' + front] + R.enemy_replenish[front]);
+    }
+}
+// one decimal everywhere, so the numbers shown are the exact numbers
+for (var pool of ['force_west', 'force_east', 'force_reserve', 'enemy_west', 'enemy_east']) {
+    Q[pool] = Math.round(Q[pool] * 10) / 10;
+}
 
 // the report shown at the start of the next month
 Q.report = 1;
@@ -20,6 +28,8 @@ Q.report_food_production = Q.show_food_production;
 Q.report_food_consumption = Q.show_food_consumption;
 Q.report_dissent_food = Q.change_dissent_from_food;
 Q.report_dissent_extra = Q.change_dissent_extra;
+Q.report_unpaid = Q.dissent_from_unpaid;
+Q.report_dissent_unpaid = Q.change_dissent_from_unpaid;
 Q.report_dissent_change = Q.change_dissent;
 Q.report_dissent = Q.dissent.toFixed(1);
 Q.report_arms = Q.show_arms_output;
@@ -27,8 +37,5 @@ Q.report_arms_used = Q.show_arms_need;
 Q.report_stockpile = Q.stockpile.toFixed(1);
 Q.report_shortage = Q.arms_shortage;
 Q.report_shortage_shown = Q.show_arms_shortage;
-Q.report_loss_west = loss_west.toFixed(1);
-Q.report_loss_east = loss_east.toFixed(1);
-Q.report_trained = Q.trained_this_month;
-Q.trained_this_month = 0;
+Q.report_new_force = Q.show_new_force;
 !}

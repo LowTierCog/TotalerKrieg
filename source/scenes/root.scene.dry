@@ -27,9 +27,20 @@ Q.month = 9;
 // actions taken this month. Playing a card adds 1; post_event then advances the month.
 Q.month_actions = 0;
 // every name here has a matching Q.<name>_timer that counts down by 1 each month.
-Q.timers = ['training'];
-Q.training_timer = 0;
-Q.trained_this_month = 0;
+Q.timers = ['offensive', 'move_troops'];
+Q.offensive_timer = 0;
+Q.move_troops_timer = 0;
+// a front closes when the enemy there is defeated
+Q.west_open = 1;
+Q.east_open = 1;
+// 1 if a minor offensive has found weak points for the next offensive on that front
+Q.weak_points_west = 0;
+Q.weak_points_east = 0;
+// id of the enemy offensive happening this month, if any
+Q.enemy_offensive = '';
+Q.last_enemy_offensive = 0;
+// how the war ended: '', 'lost_west', 'lost_east' or 'victory'
+Q.outcome = '';
 // no monthly report until a month has passed
 Q.report = 0;
 // starting numbers are in tuning.scene.dry
